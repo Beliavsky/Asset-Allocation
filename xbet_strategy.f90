@@ -5,9 +5,9 @@ program xbet_strategy
    use random_mod, only: random_seed_init
    implicit none
    real(kind=dp), parameter :: prob = 0.60_dp, gain = 1.0_dp, loss = -1.0_dp, &
-                               wealth_init = 25.0_dp, wealth_max = 50.0_dp, &
+                               wealth_init = 25.0_dp, wealth_max = 250.0_dp, &
                                frac_min = 0.05_dp, frac_h = 0.05_dp
-   integer, parameter :: max_bets = 20, npaths = 10**5, nfrac = 20
+   integer, parameter :: max_bets = 300, npaths = 10**5, nfrac = 20
    integer :: i, ierr, ifrac, ipath, nbets(npaths)
    real(kind=dp) :: wealth, bet_size, frac, wealth_term(npaths), frac_use
    logical, parameter :: verbose = .false.
