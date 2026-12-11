@@ -1,5 +1,5 @@
 program xbet_2_turns
-! simulate betting a fraction of wealth
+! test bet_value_2_turns
 use kind_mod, only: dp
 use bet_mod , only: bet_value_1_turn, bet_value_2_turns
 implicit none

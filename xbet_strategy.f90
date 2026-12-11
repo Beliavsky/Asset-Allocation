@@ -1,17 +1,17 @@
 program xbet_strategy
    ! simulate betting a fraction of wealth
    use kind_mod  , only: dp
-   use bet_mod   , only: bet, tol
+   use bet_mod   , only: bet, tol, kelly_frac
    use random_mod, only: random_seed_init
    implicit none
    real(kind=dp), parameter :: prob = 0.60_dp, gain = 1.0_dp, loss = -1.0_dp, &
-                               wealth_init = 25.0_dp, wealth_max = 250.0_dp, &
+                               wealth_init = 25.0_dp, wealth_max = 50.0_dp, &
                                frac_min = 0.05_dp, frac_h = 0.05_dp
-   integer, parameter :: max_bets = 300, npaths = 10**5, nfrac = 20
+   integer, parameter :: max_bets = 20, npaths = 10**5, nfrac = 20
    integer :: i, ierr, ifrac, ipath, nbets(npaths)
    real(kind=dp) :: wealth, bet_size, frac, wealth_term(npaths), frac_use
    logical, parameter :: verbose = .false.
-   logical, parameter :: vary_frac = .true. ! allow bet size to increase when few bets remain?
+   logical, parameter :: vary_frac = .false. ! allow bet size to increase when few bets remain?
    character (len=*), parameter :: fmt_cr = "(a20,':',*(1x,f8.4))", fmt_ci = "(a20,':',*(1x,i8))"
    call random_seed_init(123)
    print fmt_cr,"initial wealth", wealth_init
@@ -21,6 +21,7 @@ program xbet_strategy
    print fmt_cr,"loss", loss
    print fmt_ci,"maximum # of bets", max_bets
    print fmt_ci,"# of paths", npaths
+   print fmt_cr,"Kelly fraction",kelly_frac(prob, gain, abs(loss))
    print "(a20,':',*(1x,l1))", "vary_frac", vary_frac
    print "(/,'stats on terminal wealth vs. fractional bet size')"
    print "(*(a12))", "frac_bet", "mean", "min", "max", "prob_max", "mean_#bets"
